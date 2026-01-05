@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 
 describe('AppController', () => {
   let appController: AppController;
+  let appService: AppService;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
@@ -12,11 +13,20 @@ describe('AppController', () => {
     }).compile();
 
     appController = app.get<AppController>(AppController);
+    appService = app.get<AppService>(AppService);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+  describe('getProducts', () => {
+    it('should return an array of products', async () => {
+      const mockProducts = [
+        { id: 1, name: 'Laptop', price: 999 },
+        { id: 2, name: 'Mouse', price: 25 },
+        { id: 3, name: 'Keyboard', price: 50 },
+      ];
+      jest.spyOn(appService, 'getProducts').mockResolvedValue(mockProducts);
+
+      const result = await appController.getProducts();
+      expect(result).toEqual(mockProducts);
     });
   });
 });

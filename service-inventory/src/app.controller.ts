@@ -8,11 +8,11 @@ import { Product } from './product.entity';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  // 👇 RabbitMQ Handler
+  // RabbitMQ Handler
   // This matches the 'get_products' message we sent from the Gateway
   @MessagePattern('get_products')
   getProducts(): Product[] {
-    console.log('Chef: I received a message asking for products!');
+    console.log('I received a message asking for products!');
     return this.appService.getProducts();
   }
 }

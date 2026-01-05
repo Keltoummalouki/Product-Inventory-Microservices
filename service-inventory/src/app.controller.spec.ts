@@ -14,9 +14,14 @@ describe('AppController', () => {
     appController = app.get<AppController>(AppController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+  describe('getProducts', () => {
+    it('should return an array of products', () => {
+      const result = appController.getProducts();
+      expect(result).toEqual([
+        { id: 1, name: 'Laptop', price: 999 },
+        { id: 2, name: 'Mouse', price: 25 },
+        { id: 3, name: 'Keyboard', price: 50 },
+      ]);
     });
   });
 });

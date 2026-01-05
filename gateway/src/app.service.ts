@@ -15,7 +15,6 @@ export class AppService {
   }
 
   async getProducts(): Promise<ProductDto[]> {
-    // 👇 FIX: We add <ProductDto[]> here
     const response = await firstValueFrom(
       this.client.send<ProductDto[]>('get_products', {}),
     );
